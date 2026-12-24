@@ -143,7 +143,7 @@ GAMES.sudoku = {
   init: p => ({ v: [...p.g].map(Number), n: Array(81).fill(0), i: -1, note: 0 }),
   view(el, pad, p, s, a) {
     const b = board(el, 9, 9, 'sudoku'), cells = range(81).map(i => { const c = E('button', '', '', () => { s.i = i; a.draw(); }); if (i % 3 === 2 && i % 9 < 8) c.classList.add('r'); if ((i / 9 | 0) % 3 === 2 && i < 72) c.classList.add('b'); b.append(c); return c; });
-    const keys = pad.appendChild(E('div', 'digits')), ds = range(9).map(d => { const k = E('button', '', d + 1, () => put(d + 1)); keys.append(k); return k; });
+    const lines = cells.map(c => c.className), keys = pad.appendChild(E('div', 'digits')), ds = range(9).map(d => { const k = E('button', '', d + 1, () => put(d + 1)); keys.append(k); return k; });
     const row = pad.appendChild(E('div', 'row2')), note = E('button', 'plain ic', '', () => { s.note ^= 1; a.draw(); }), del = E('button', 'plain ic', '', () => put(0));
     note.innerHTML = svg('<path d="M4 20l1-5L16 4l4 4L9 19z"/>') + 'Notizen'; del.innerHTML = svg('<path d="M9 5h12v14H9l-7-7z"/>') + 'Löschen'; row.append(note, del);
     function put(d) {
@@ -154,8 +154,8 @@ GAMES.sudoku = {
     }
     return { key(k) { if (/^[1-9]$/.test(k)) put(+k); else if (k === 'Backspace' || k === 'Delete' || k === '0') put(0); else { const m = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[k]; if (m) { s.i = s.i < 0 ? 40 : (s.i + m + 81) % 81; a.draw(); } } }, draw() {
       const cur = s.v[s.i];
-      cells.forEach((c, i) => { const v = s.v[i]; c.className = c.className.replace(/ ?\b(fix|peer|sel|twin|bad)\b/g, ''); if (+p.g[i]) c.classList.add('fix'); if (!a.over()) { if (i === s.i) c.classList.add('sel'); else if (cur && v === cur) c.classList.add('twin'); else if (s.i >= 0 && PEERS[s.i].includes(i)) c.classList.add('peer'); } if (v && PEERS[i].some(j => s.v[j] === v)) c.classList.add('bad');
-        if (v || !s.n[i]) c.textContent = v || ''; else c.innerHTML = '<i>' + range(9).map(d => `<u>${s.n[i] >> d + 1 & 1 ? d + 1 : ''}</u>`).join('') + '</i>'; });
+      cells.forEach((c, i) => { const v = s.v[i]; let k = lines[i] + (+p.g[i] ? ' fix' : ''); if (!a.over()) k += i === s.i ? ' sel' : cur && v === cur ? ' twin' : s.i >= 0 && PEERS[s.i].includes(i) ? ' peer' : ''; if (v && PEERS[i].some(j => s.v[j] === v)) k += ' bad'; if (c.className !== k) c.className = k;
+        const t = v + '/' + s.n[i]; if (c.dataset.t === t) return; c.dataset.t = t; if (v || !s.n[i]) c.textContent = v || ''; else c.innerHTML = '<i>' + range(9).map(d => `<u>${s.n[i] >> d + 1 & 1 ? d + 1 : ''}</u>`).join('') + '</i>'; });
       ds.forEach((k, d) => k.classList.toggle('full', s.v.filter(v => v === d + 1).length >= 9)); note.setAttribute('aria-pressed', !!s.note);
     }, hint() {
       const bad = range(81).find(i => s.v[i] && s.v[i] !== +p.z[i]); let i = bad ?? (s.i >= 0 && !s.v[s.i] ? s.i : range(81).filter(i => !s.v[i]).sort((x, y) => new Set(PEERS[y].map(j => s.v[j])).size - new Set(PEERS[x].map(j => s.v[j])).size)[0]); if (i == null) return false;

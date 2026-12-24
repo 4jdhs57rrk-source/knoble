@@ -63,8 +63,8 @@ function paintCube() {
     x.fillStyle = c ? '#ffc933' : '#239a5b'; x.beginPath(); x.arc(z * .8, z * .2, z * .15, 0, 7); x.fill(); x.strokeStyle = c ? '#2b2000' : '#fff'; x.lineWidth = z * .035; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(z * .735, z * .205); x.lineTo(z * .785, z * .25); x.lineTo(z * .865, z * .155); x.stroke(); return v; };
   const glyph = id => x => { x.translate(z * .23, z * .23); x.scale(z * .54 / 24, z * .54 / 24); x.lineWidth = 2.3; x.lineCap = x.lineJoin = 'round'; const s = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${GAMES[id].icon}</svg>`, 'image/svg+xml'); for (const e of s.documentElement.children) { const p = new Path2D, a = n => +e.getAttribute(n); if (e.tagName === 'path') p.addPath(new Path2D(e.getAttribute('d'))); else if (e.tagName === 'circle') p.arc(a('cx'), a('cy'), a('r'), 0, 7); else p.roundRect(a('x'), a('y'), a('width'), a('height'), a('rx') || 0); x.stroke(p); } };
   const t = today(), date = d => x => { x.font = `900 ${z * .46}px Nunito, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(new Date(d * 864e5).getUTCDate(), z / 2, z * .53); };
-  const pics = CATS.map((_, c) => range(9).map(i => c ? mk(c, !!save.lv[BY[c][i % 3] + (i / 3 | 0)]?.won, glyph(BY[c][i % 3])) : mk(0, dayOk(t - 8 + i), date(t - 8 + i))));
-  cube.paint(pics, dark ? '#0a0f12' : '#10222b', dark ? '#141c20' : '#1d323d');
+  const won = CATS.map((_, c) => range(9).map(i => c ? !!save.lv[BY[c][i % 3] + (i / 3 | 0)]?.won : !!dayOk(t - 8 + i)));
+  cube.paint(CATS.map((_, c) => i => mk(c, won[c][i], c ? glyph(BY[c][i % 3]) : date(t - 8 + i))), won.map((w, c) => w.map(Number).join('') + (c ? '' : t + (document.fonts?.check('900 20px Nunito') ? 'f' : ''))), dark ? '#0a0f12' : '#10222b');
 }
 function home() { $('fx')?.remove(); $('play').hidden = true; $('home').hidden = false; run = null; const s = streak(); $('streak').querySelector('b').textContent = s; $('streak').classList.toggle('on', !!dayOk(today())); $('streak').setAttribute('aria-label', `${s} Tage in Folge`); tiles(); paintCube(); cube.show(true); hot(); }
 
