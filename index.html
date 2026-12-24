@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Knoble</title>
+<meta name="claude:search" content="Rätsel-App auf Deutsch mit einem drehbaren Zauberwürfel als Menü: Jede Seite ist eine Kategorie. 15 Rätselarten in drei Stufen, zum Beispiel Sudoku, Wortraten wie Wordle, Verbindungen wie Connections, Damen, Nonogramm, Lügner, Farbcode, Farben sortieren und Ausparken. Dazu drei Tagesrätsel mit Serie, Tipps, Hell- und Dunkelmodus. Weiße Seite, bunte Würfelfarben, runde Formen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Knoble">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1518" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.mode=JSON.parse(localStorage.getItem('knoble1')).cfg.th}catch{}</script>
+</head>
+<body>
+<main id="home" class="screen">
+  <header><h1>Knoble</h1><div id="streak" class="chip"><svg viewBox="0 0 24 24"><path d="M12 2.500c.6 3.600 5.800 6 5.800 11.300A5.800 5.800 0 0 1 12 20a5.800 5.800 0 0 1-5.800-6.200c0-2.300 1.200-3.800 2.300-5 .3 1.500 1 2.300 1.800 2.500C10 8 10.500 5 12 2.500z"/></svg><b></b></div><button id="info" class="round" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M3 7h9M20 7h1M3 17h1M12 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></header>
+  <div class="stage" id="homeStage"></div>
+  <div id="panel">
+    <div id="cats" role="group" aria-label="Kategorie"></div>
+    <div id="tiles"></div>
+  </div>
+</main>
+<main id="play" class="screen" hidden>
+  <div id="top"><button id="quit" class="round" aria-label="Zurück zur Auswahl"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><div id="what"><b></b><small></small></div><button id="help" class="round" aria-label="So geht’s"><svg viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1.100-1.500 2.300M12 19v.01"/></svg></button></div>
+  <p id="msg" role="status"></p>
+  <div id="field"></div>
+  <div id="pad"></div>
+  <div id="foot"><button class="plain ic" id="undo"><svg viewBox="0 0 24 24"><path d="M8 5L3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-3"/></svg>Zurück</button><button class="plain ic" id="tip"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 14.500A6 6 0 1 1 15.500 14.500c-.6.600-1 1.500-1 2.500h-5c0-1-.4-1.900-1-2.500z"/></svg>Tipp</button></div>
+  <div id="result" hidden><h2></h2><p></p><button class="big" id="next"></button><button class="link" id="back">Zur Auswahl</button></div>
+</main>
+<div id="sheet" hidden>
+  <div id="shade"></div>
+  <section role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <h2 id="shTitle"></h2><p id="shText"></p>
+    <div id="setup"><div class="seg" id="levels" role="group" aria-label="Schwierigkeit"></div><p id="desc"></p><button class="big" id="start"></button></div>
+    <div id="rules"><button class="big" id="rulesOk">Verstanden</button></div>
+    <div id="about">
+      <div><b>Aussehen</b><div class="seg" id="theme" role="group" aria-label="Aussehen"></div></div>
+      <div><b>Töne</b><div class="seg" id="sound" role="group" aria-label="Töne"></div></div>
+      <p id="stats"></p>
+      <p><b>Der Würfel</b>Jede Seite ist eine Kategorie. Die Spalten sind die drei Spiele, die Reihen die Stufen leicht, mittel und schwer. Hast du ein Rätsel gelöst, bekommt sein Feld einen goldenen Haken. Tippe auf ein Feld, um es zu starten.</p>
+      <p id="install" hidden><b>Auf den Home-Bildschirm</b>Auf dem iPhone in Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“. Auf Android im Browser-Menü „App installieren“ wählen.</p>
+      <p><b>Spielstand</b><span id="where"></span></p>
+      <p><b>Quellen</b>Wörter: enz/german-wordlist (gemeinfrei). Schrift: Nunito.</p>
+      <button class="big" id="close">Fertig</button>
+    </div>
+  </section>
+</div>
+<script src="words.js"></script>
+<script src="groups.js"></script>
+<script src="park.js"></script>
+<script src="games1.js"></script>
+<script src="games2.js"></script>
+<script src="cube.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
